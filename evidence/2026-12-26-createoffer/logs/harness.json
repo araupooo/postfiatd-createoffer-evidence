@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "both soeREQUIRED fields present ok; one absent rejected, no TER",
+      "pass": true
+    },
+    {
+      "case": "no_macro_gate_no_domain_permissioned_off_passes",
+      "detail": "no sfDomainID and PermissionedDEX off: extra-features pass",
+      "pass": true
+    },
+    {
+      "case": "domain_present_permissioned_off_tem_disabled",
+      "detail": "sfDomainID present, PermissionedDEX off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "extra_feature_gate_precedes_invalid_flag",
+      "detail": "domain gate off plus invalid flag -> temDISABLED first",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_and_offer_bits_pass_mask",
+      "detail": "flags 0 and passive|sell|hybrid pass mask when DEX on",
+      "pass": true
+    },
+    {
+      "case": "flags_hybrid_permissioned_off_invalid",
+      "detail": "tfHybrid added to mask when PermissionedDEX off",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_and_canonical",
+      "detail": "low bit invalid; tfFullyCanonicalSig alone passes",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn without featureBatch -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_hybrid_without_domain_invalid",
+      "detail": "tfHybrid without sfDomainID -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_hybrid_with_domain_passes",
+      "detail": "tfHybrid with sfDomainID passes own preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_ioc_and_fok_both_invalid",
+      "detail": "tfImmediateOrCancel and tfFillOrKill -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_expiration_zero_bad_expiration",
+      "detail": "sfExpiration present and zero -> temBAD_EXPIRATION",
+      "pass": true
+    },
+    {
+      "case": "preflight_cancel_sequence_zero_bad_sequence",
+      "detail": "sfOfferSequence present and zero -> temBAD_SEQUENCE",
+      "pass": true
+    },
+    {
+      "case": "preflight_illegal_net_bad_amount",
+      "detail": "either amount not legal-net -> temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_xrp_for_xrp_bad_offer",
+      "detail": "both amounts native -> temBAD_OFFER",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_or_negative_amount_bad_offer",
+      "detail": "zero or negative amount on either side -> temBAD_OFFER",
+      "pass": true
+    },
+    {
+      "case": "preflight_same_currency_and_issuer_redundant",
+      "detail": "same currency and issuer both sides -> temREDUNDANT",
+      "pass": true
+    },
+    {
+      "case": "preflight_bad_currency",
+      "detail": "badCurrency -> temBAD_CURRENCY; native/issuer mismatch -> temBAD_ISSUER",
+      "pass": true
+    },
+    {
+      "case": "preflight_valid_and_ordering",
+      "detail": "valid IOU/XRP passes; hybrid check masks expiration zero",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_account",
+      "detail": "creator account absent -> terNO_ACCOUNT, before freeze",
+      "pass": true
+    },
+    {
+      "case": "preclaim_global_frozen_either_side",
+      "detail": "global freeze on pays or gets issuer -> tecFROZEN",
+      "pass": true
+    },
+    {
+      "case": "preclaim_unfunded_zero_funds",
+      "detail": "accountFunds of taker-gets asset <= 0 -> tecUNFUNDED_OFFER",
+      "pass": true
+    },
+    {
+      "case": "preclaim_partially_funded_passes",
+      "detail": "any positive funds pass, even below full taker-gets",
+      "pass": true
+    },
+    {
+      "case": "preclaim_cancel_sequence_not_before_account",
+      "detail": "account sequence <= cancel sequence -> temBAD_SEQUENCE",
+      "pass": true
+    },
+    {
+      "case": "preclaim_expired_deposit_preauth_tec_expired",
+      "detail": "expired with featureDepositPreauth -> tecEXPIRED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_expired_without_feature_early_success",
+      "detail": "expired without feature -> tesSUCCESS, accept/domain skipped",
+      "pass": true
+    },
+    {
+      "case": "preclaim_native_pays_skips_accept_asset",
+      "detail": "native taker-pays skips checkAcceptAsset entirely",
+      "pass": true
+    },
+    {
+      "case": "preclaim_accept_failure_propagates",
+      "detail": "non-native pays accept failure returns that result",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_not_member_no_permission",
+      "detail": "sfDomainID present, account not in domain -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_order_frozen_masks_unfunded",
+      "detail": "freeze precedes funds; funds precede cancel sequence",
+      "pass": true
+    },
+    {
+      "case": "accept_no_issuer_retry_variants",
+      "detail": "issuer absent: tecNO_ISSUER, or terNO_ACCOUNT on retry",
+      "pass": true
+    },
+    {
+      "case": "accept_own_issuance_always_passes",
+      "detail": "own issuance passes with feature on, and later branch off",
+      "pass": true
+    },
+    {
+      "case": "accept_require_auth_no_line_variants",
+      "detail": "require-auth, no trust line: tecNO_LINE / terNO_LINE",
+      "pass": true
+    },
+    {
+      "case": "accept_require_auth_unauthorized_variants",
+      "detail": "require-auth, unauthorized line: tecNO_AUTH / terNO_AUTH",
+      "pass": true
+    },
+    {
+      "case": "accept_deep_frozen_line",
+      "detail": "deep-frozen trust line -> tecFROZEN",
+      "pass": true
+    },
+    {
+      "case": "accept_no_line_without_require_auth_passes",
+      "detail": "no line and no require-auth: passes, line created later",
+      "pass": true
+    },
+    {
+      "case": "flow_unfunded_taker_tec_unfunded",
+      "detail": "in-balance <= 0 at crossing -> tecUNFUNDED_OFFER unchanged",
+      "pass": true
+    },
+    {
+      "case": "flow_passive_threshold_and_partial_params",
+      "detail": "passive bumps threshold; partial allowed unless fill-or-kill",
+      "pass": true
+    },
+    {
+      "case": "flow_sell_deliver_cap_and_scaling",
+      "detail": "sell caps deliver at max and scales remainder by sold in",
+      "pass": true
+    },
+    {
+      "case": "flow_nonsell_scaling_remaining_out",
+      "detail": "non-sell scales remainder in by remaining out",
+      "pass": true
+    },
+    {
+      "case": "flow_iou_iou_xrp_intermediate_path",
+      "detail": "both sides non-native adds XRP intermediate path (modelled)",
+      "pass": true
+    },
+    {
+      "case": "flow_removable_offers_and_exception",
+      "detail": "stale offers recorded for deletion; exception -> tecINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "flow_funds_exhausted_clears_remainder",
+      "detail": "post-cross in-balance <= 0 clears both remainder amounts",
+      "pass": true
+    },
+    {
+      "case": "apply_cancel_existing_deleted",
+      "detail": "existing cancel offer deleted; missing one is not an error",
+      "pass": true
+    },
+    {
+      "case": "apply_expired_short_circuit_after_cancel",
+      "detail": "expired in apply returns tecEXPIRED/tesSUCCESS, main sandbox",
+      "pass": true
+    },
+    {
+      "case": "apply_tick_round_to_zero_no_place",
+      "detail": "tick-size rounding to zero returns success, nothing placed",
+      "pass": true
+    },
+    {
+      "case": "apply_cross_result_passthrough_and_tel",
+      "detail": "cross tec passes through; failed-processing on open ledger becomes telFAILED_PROCESSING",
+      "pass": true
+    },
+    {
+      "case": "apply_negative_remainder_tef_internal",
+      "detail": "negative post-cross remainder -> tefINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "apply_fully_crossed_no_place",
+      "detail": "zero remainder either side: fully crossed, nothing placed",
+      "pass": true
+    },
+    {
+      "case": "apply_fill_or_kill_killed_variants",
+      "detail": "unfilled fill-or-kill: tecKILLED with fix1578 else tesSUCCESS, cancel sandbox either way",
+      "pass": true
+    },
+    {
+      "case": "apply_immediate_or_cancel_variants",
+      "detail": "IoC uncrossed killed with feature, crossed succeeds, remainder never placed",
+      "pass": true
+    },
+    {
+      "case": "apply_reserve_insufficient_not_crossed",
+      "detail": "prior balance below reserve, uncrossed -> tecINSUF_RESERVE_OFFER",
+      "pass": true
+    },
+    {
+      "case": "apply_reserve_insufficient_crossed_no_place",
+      "detail": "prior balance below reserve but crossed: tesSUCCESS, remainder not placed",
+      "pass": true
+    },
+    {
+      "case": "apply_creator_missing_tef_internal",
+      "detail": "creator entry missing at placement -> tefINTERNAL, cancel sandbox",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_dir_full_before_owner_count",
+      "detail": "owner directory full -> tecDIR_FULL, owner count untouched",
+      "pass": true
+    },
+    {
+      "case": "apply_book_dir_full_after_owner_count",
+      "detail": "book directory full -> tecDIR_FULL after owner count +1",
+      "pass": true
+    },
+    {
+      "case": "apply_place_success_owner_count_and_insert",
+      "detail": "placement adjusts owner count +1 and inserts offer",
+      "pass": true
+    },
+    {
+      "case": "apply_hybrid_additional_books_and_missing_domain",
+      "detail": "hybrid adds open-book entry; missing domain -> tecINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "doapply_sandbox_selection",
+      "detail": "second element selects main vs cancel sandbox in doApply",
+      "pass": true
+    }
+  ],
+  "digest": "e0ed27c43591c13092a39dfeeaa66327a5ad48694fae88c46a37107ce54b7ee4",
+  "overall_pass": true,
+  "passed": 59,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 59
+}
